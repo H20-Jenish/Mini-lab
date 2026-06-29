@@ -14,9 +14,7 @@ The lab is centered around a **pfSense 2.8.1** router/firewall, which manages tr
 | [**DMZ_ZONE**](DMZ_ZONE.md)   | Public-facing services            | Windows IIS Server 2022 (`banking.rudrait.net`), VLPE (Vulnerable Labs) |
 <<<<<<< HEAD
 | [**SOC_ZONE**](SOC_ZONE.md)   | Security monitoring and IR tools  | Wazuh and Shuffle Server, theHive                             |
-=======
 | [**SOC_ZONE**](SOC_ZONE.md)   | Security monitoring and IR tools  | Wazuh and Shuffle Server, theHive                           |
->>>>>>> 9bc7fd9503195feb74bd87a7d683e47645e9e722
 
 ---
 
