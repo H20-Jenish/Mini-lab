@@ -8,6 +8,7 @@ The lab is centered around a **pfSense 2.8.1** router/firewall, which manages tr
 
 | Zone           | Description                       | Key Assets                                                              |
 | :------------- | :-------------------------------- | :---------------------------------------------------------------------- |
+| [**FIREWALL**](pfsense.md)  | Network perimeter & segmentation  | pfSense 2.8.1 (router, firewall, NAT)                                  |
 | **WAN**        | External network (Internet)       | Kali Linux (Attacker)                                                   | |
 | [**ADMIN_ZONE**](AD_ZONE.md) | Management & Administrative tasks | Windows 10 Pro (AD_WRK), Windows Server (AD_SRV)                        |
 | [**DMZ_ZONE**](DMZ_ZONE.md)   | Public-facing services            | Windows IIS Server 2022 (`banking.rudrait.net`), VLPE (Vulnerable Labs) |
