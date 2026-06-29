@@ -63,8 +63,3 @@ Located outside the network (connected via NAT), this machine simulates external
   - *SSH*: `2022` (Key-based) | *Wazuh Web Portal*: `8443` | *Shuffle Web Portal*: `3001/3443` | *Wazuh Ports*: `1514/1515, 55000`
 - **SOC-IR-Hive**: `192.168.130.10`
   - *SSH*: `2021` (Key-based) | *theHive*: `9000`
-
-### Database & Portals
-- **theHive Portal**: `admin@thehive.local` / `J#nish2275`
-- **Elasticsearch**: `elastic` / `I5-cNGQpVmz6JGk4LddK`
-- **Cassandra (Admin)**: `cqlsh -u admin` / `J#nish2275`
