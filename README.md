@@ -1,18 +1,18 @@
 # 🛡️ Mini-Detection Lab
 
 ## 📖 Overview
-This virtual environment is a purpose-built home laboratory designed for simulating cyberattacks, monitoring network traffic, and practicing Digital Forensics and Incident Response (DFIR). The lab utilizes a **pfSense** firewall to segment the network into distinct security zones, mirroring a real-world enterprise architecture.
+This virtual environment is a purpose-built for simulating cyberattacks, monitoring network traffic, and practicing Digital Forensics and Incident Response (DFIR). The lab utilizes a **pfSense** firewall to segment the network into distinct security zones, mirroring a real-world enterprise architecture.
 
 ## 🏗️ Network Architecture
 The lab is centered around a **pfSense 2.8.1** router/firewall, which manages traffic between five distinct segments:
 
 | Zone           | Description                       | Key Assets                                                              |
 | :------------- | :-------------------------------- | :---------------------------------------------------------------------- |
-| [**FIREWALL**](pfsense.md)  | Network perimeter & segmentation  | pfSense 2.8.1 (router, firewall, NAT)                                  |
-| **WAN**        | External network (Internet)       | Kali Linux (Attacker)                                                   | |
-| [**ADMIN_ZONE**](AD_ZONE.md) | Management & Administrative tasks | Windows 10 Pro (AD_WRK), Windows Server (AD_SRV)                        |
+| **WAN**        | External network (Internet)       | Kali Linux (Attacker)                                                   |
+| [**FIREWALL**](pfsense.md)  | Network perimeter & segmentation  | pfSense 2.8.1 (router, firewall, NAT)                      |
+| [**ADMIN_ZONE**](AD_ZONE.md) | Management & Administrative tasks | Windows 10 Pro (AD_WRK), Windows Server (AD_SRV)          |
 | [**DMZ_ZONE**](DMZ_ZONE.md)   | Public-facing services            | Windows IIS Server 2022 (`banking.rudrait.net`), VLPE (Vulnerable Labs) |
-| [**SOC_ZONE**](SOC_ZONE.md)   | Security monitoring and IR tools  | Wazuh and Shuffle Server, theHive                             |
+| [**SOC_ZONE**](SOC_ZONE.md)   | Security monitoring and IR tools  | Wazuh and Shuffle Server, theHive                        |
 
 ---
 
@@ -21,23 +21,19 @@ The lab is centered around a **pfSense 2.8.1** router/firewall, which manages tr
 ### 1. The Attacker (Kali Linux)
 Located outside the network (connected via NAT), this machine simulates external threats attempting to breach the DMZ or pivot into the internal network.
 
-### 2. The Targets
-- **Windows IIS Server 2022**: A modern Windows target hosting an ASPX web application (`banking.rudrait.net`). Ideal for testing SQLi, XSS, and web-shell uploads.
+### 2. AD Management Zone (ADMIN_ZONE)
+The administrative backbone of the lab, responsible for user management, domain authentication, and infrastructure governance:
+- **Windows Server (AD_SRV)**: Active Directory Domain Controller managing users, groups, policies, and authentication.
+- **Windows 10 Pro (AD_WRK)**: Admin`s workstation for managing the AD infrastructure and deploying configurations.
+
+### 3. The Targets
+- **Windows IIS Server 2022**: A modern Windows target hosting an ASPX web application. Ideal for testing SQLi, XSS, and web-shell uploads.
 - **VLPE (Vulnerable Labs)**: A dedicated host for various vulnerable web applications including DVWA, Mutillidae, WebGoat, bWAPP, Juice-Shop, and Wordpress.
-- **Metasploitable 2**: A "low-hanging fruit" Linux target for practicing network exploitation and lateral movement.
 
-### 3. The Defensive Stack (SOC_ZONE)
-- **Wazuh 4.14.3**: Acts as the SIEM/XDR, collecting logs and monitoring host integrity across all zones.
-- **theHive**: A professional-grade incident response platform used for case management and threat intelligence.
-- **Integration**: Wazuh is configured to push alerts directly to IRIS, creating a seamless "Alert-to-Ticket" workflow.
-
----
-
-## 🛠️ Key Capabilities
-- **Traffic Analysis**: Monitor how pfSense handles traffic between different subnets.
-- **Web App Security**: Test vulnerabilities on the custom `.aspx` banking application and the various labs on VLPE.
-- **EDR/XDR Practice**: Install Wazuh agents on the Windows and Linux targets to detect real-time exploitation.
-- **Incident Management**: Practice the full IR lifecycle by tracking investigations within DFIR-IRIS.
+### 4. The Defensive Stack (SOC_ZONE)
+- **Wazuh**: Acts as the SIEM/XDR, collecting logs and monitoring host integrity across all zones using open-source Wazuh Agent with centralized management via web portal.
+- **Shuffle**: A SOAR (Security Orchestration, Automation and Response) platform that orchestrates security workflows, automates incident response actions, and integrates with the broader defensive stack.
+- **theHive**: A professional-grade incident response platform used for case management, threat intelligence correlation, and coordinating digital forensics across the organization.
 
 ---
 
