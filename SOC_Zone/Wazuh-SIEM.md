@@ -42,7 +42,7 @@ network:
           - 192.168.130.1
 ```
 
-> [Screenshot: Netplan](Images/Wazuh-SIEM/Screenshot-1.png)
+> [Screenshot: Netplan](SOC_Zone\Images\Screenshot-1.png)
 
 Apply the changes with `sudo netplan apply` (or test first with `sudo netplan try`).
 
@@ -59,7 +59,7 @@ When installation finishes, credentials are printed to the terminal. Scroll up i
 ### Step 5: Verify Dashboard Access
 Log in to the Wazuh web UI with your credentials and confirm you reach the main dashboard.
 
-> [Screenshot: Wazuh SIEM dashboard](Images\Wazuh-SIEM\Screenshot-2.png)
+> [Screenshot: Wazuh SIEM dashboard](SOC_Zone\Images\Screenshot-2.png)
 
 ---
 
@@ -68,12 +68,12 @@ Log in to the Wazuh web UI with your credentials and confirm you reach the main 
 ### Step 6: Open Agent Management
 From the hamburger/sandwich menu, navigate to **Agent management** → **Summary**.
 
-> [Screenshot: Navigate to Summary](Images\Wazuh-SIEM\Screenshot-3.png)
+> [Screenshot: Navigate to Summary](SOC_Zone\Images\Screenshot-3.png)
 
 ### Step 7: Select the Agent Package
 Click **Deploy new agent** and choose the installation package matching your target OS/lab setup.
 
-> [Screenshot: Deploying Agent](Images\Wazuh-SIEM\Screenshot-4.png)
+> [Screenshot: Deploying Agent](SOC_Zone\Images\Screenshot-4.png)
 
 ### Step 8: Configure Agent Parameters
 * **Server address:** `192.168.130.11` (use the IP configured in Step 2)
@@ -106,7 +106,7 @@ New-SelfSignedCertificate -DnsName <FQDN_LDAP_SERVER>, <HOSTNAME> -CertStoreLoca
 3. Enter the AD **FQDN**, port **636**, and enable **SSL**.
 4. Confirm the connection succeeds.
 
-> [Screenshot: LDAPS connection Test](Images\Wazuh-SIEM\Screenshot-5.png)
+> [Screenshot: LDAPS connection Test](SOC_Zone\Images\Screenshot-5.png)
 
 ### Step 13: Prepare OUs, Bind Account, and Groups in Active Directory
 1. Create or choose the OUs that will hold your users and groups.
@@ -117,15 +117,15 @@ New-SelfSignedCertificate -DnsName <FQDN_LDAP_SERVER>, <HOSTNAME> -CertStoreLoca
      ```powershell
      Get-ADOrganizationalUnit -Filter * | Format-Table Name, DistinguishedName -AutoSize
      ```
-    > [Screenshot: Poweshell showing OU/group attributes](Images\Wazuh-SIEM\Screenshot-7.png)
+    > [Screenshot: Poweshell showing OU/group attributes](SOC_Zone\Images\Screenshot-7.png)
 
    * **ADUC (`dsa.msc`):** Enable **View** → **Advanced Features**, open **Properties** on the target OU, and check the **Attribute Editor** tab.
-    > [Screenshot: ADUC Attribute Editor showing OU/group attributes](Images\Wazuh-SIEM\Screenshot-6.png)
+    > [Screenshot: ADUC Attribute Editor showing OU/group attributes](SOC_Zone\Images\Screenshot-6.png)
 
 ### Step 14: Update `/etc/hosts` (If Needed)
 On the Wazuh server, add the AD server's IP and FQDN to `/etc/hosts`. If internal DNS already resolves the AD FQDN reliably, you can skip this step.
 
-> [Screenshot: Host configuration](Images\Wazuh-SIEM\Screenshot-8.png)
+> [Screenshot: Host configuration](SOC_Zone\Images\Screenshot-8.png)
 
 ### Step 15: Fetch and Permission the AD CA Certificate
 Export the certificate chain from LDAPS and set ownership/permissions for `wazuh-indexer`:
@@ -243,7 +243,7 @@ Edit your role-mapping file in `/etc/wazuh-indexer/wazuh-indexer-security/` (che
           and_backend_roles: []
           description: "Maps admin to all_access"
 ```
-> [Screenshot: Role Mapping](Images\Wazuh-SIEM\Screenshot-9.png)
+> [Screenshot: Role Mapping](SOC_Zone\Images\Screenshot-9.png)
 
 #### Step 20: Apply Role Mapping Changes
 Re-run the `securityadmin.sh` command from **Step 18** (pointing `-f` to your role-mapping file if pushing that file directly, or re-syncing as required by your Wazuh 5.x security plugin).
@@ -251,7 +251,7 @@ Re-run the `securityadmin.sh` command from **Step 18** (pointing `-f` to your ro
 #### Step 21: Set `run_as` to `True` in Wazuh Dashboard
 Verify that `run_as` is enabled in `/etc/wazuh-dashboard/opensearch_dashboards.yml`.
 
-> [Screenshot: Run As](Images\Wazuh-SIEM\Screenshot-10.png)
+> [Screenshot: Run As](SOC_Zone\Images\Screenshot-10.png)
 
 #### Step 22: Map API Access Control for Admins
 Log in as `admin` and go to **Server management** → **API access control** → **Roles mapping** → **Create Role mapping**:
