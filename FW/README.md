@@ -2,7 +2,7 @@
 
 ## What's in This Folder
 
-**pfSense firewall setup** used to segment and secureing devices. All screenshots below are captured directly from the pfSense web GUI and show the actual rules, aliases, and port configurations in place.
+**pfSense firewall setup** used for segmenting and securing devices. All screenshots below are captured directly from the pfSense web GUI and show the actual rules, aliases, and port configurations in place.
 
 ---
 
