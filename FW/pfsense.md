@@ -6,13 +6,13 @@
 
 **Host Open Ports aliases**
 
-![alt text](image-1.png)
+![alt text](image-2.png)
 
 ----
 
 **Detail SSH Ports Configuration**
 
-![alt text](image-2.png)
+![alt text](image-7.png)
 
 ----
 
@@ -30,5 +30,5 @@
 
 **Rules for SOC_ZONE Interface**
 
-![alt text](image-5.png)
+![alt text](image-8.png)
 

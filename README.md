@@ -4,15 +4,15 @@
 This virtual environment is a purpose-built for simulating cyberattacks, monitoring network traffic, and practicing Digital Forensics and Incident Response (DFIR). The lab utilizes a **pfSense** firewall to segment the network into distinct security zones, mirroring a real-world enterprise architecture.
 
 ## 🏗️ Network Architecture
-The lab is centered around a **pfSense 2.8.1** router/firewall, which manages traffic between five distinct segments:
+The lab is centered around a **pfSense** router/firewall, which manages traffic between five distinct segments:
 
 | Zone           | Description                       | Key Assets                                                              |
 | :------------- | :-------------------------------- | :---------------------------------------------------------------------- |
-| **WAN**        | External network (Internet)       | Kali Linux (Attacker)                                                   |
-| [**FIREWALL**](pfsense.md)  | Network perimeter & segmentation  | pfSense 2.8.1 (router, firewall, NAT)                      |
-| [**ADMIN_ZONE**](AD_ZONE.md) | Management & Administrative tasks | Windows 10 Pro (AD_WRK), Windows Server (AD_SRV)          |
-| [**DMZ_ZONE**](DMZ_ZONE.md)   | Public-facing services            | Windows IIS Server 2022 (`banking.rudrait.net`), VLPE (Vulnerable Labs) |
-| [**SOC_ZONE**](SOC_ZONE.md)   | Security monitoring and IR tools  | Wazuh and Shuffle Server, theHive                        |
+| WAN                      | External network (Internet)       | Kali Linux (Attacker)                                    |
+| FIREWALL    | Network perimeter & segmentation  | pfSense                                                  |
+| ADMIN_ZONE  | Management & Administrative tasks | Windows 10 Pro (AD_WRK-01), Windows AD Server 2022 (AD-SRV)          |
+| DMZ_ZONE  | Public-facing services            | Windows IIS Server 2022, VLPE (Vulnerable Web applications) |
+| SOC_ZONE   | Security monitoring tools  | Wazuh (wazuh-siem)                     |
 
 ---
 
@@ -24,7 +24,7 @@ Located outside the network (connected via NAT), this machine simulates external
 ### 2. AD Management Zone (ADMIN_ZONE)
 The administrative backbone of the lab, responsible for user management, domain authentication, and infrastructure governance:
 - **Windows Server (AD_SRV)**: Active Directory Domain Controller managing users, groups, policies, and authentication.
-- **Windows 10 Pro (AD_WRK)**: Admin`s workstation for managing the AD infrastructure and deploying configurations.
+- **Windows 10 Pro (AD-WRK-01)**: Admin`s workstation for managing the AD infrastructure and deploying configurations.
 
 ### 3. The Targets
 - **Windows IIS Server 2022**: A modern Windows target hosting an ASPX web application. Ideal for testing SQLi, XSS, and web-shell uploads.
@@ -32,30 +32,30 @@ The administrative backbone of the lab, responsible for user management, domain 
 
 ### 4. The Defensive Stack (SOC_ZONE)
 - **Wazuh**: Acts as the SIEM/XDR, collecting logs and monitoring host integrity across all zones using open-source Wazuh Agent with centralized management via web portal.
-- **Shuffle**: A SOAR (Security Orchestration, Automation and Response) platform that orchestrates security workflows, automates incident response actions, and integrates with the broader defensive stack.
-- **theHive**: A professional-grade incident response platform used for case management, threat intelligence correlation, and coordinating digital forensics across the organization.
 
 ---
 
 ## 🔐 Access & Configuration Summary
 
 ### Gateway & Core Services
-- **pfSense.FW.dome**: `192.168.86.132` (WAN-IP)
+- **pfSense**: `192.168.86.132` (WAN-IP)
   - *Web Portal*: `10443`
   - *SSH*: `1022` (Key-based auth from AD_WRK)
-- **AD_SRV**: `192.168.20.11`
+- **AD-SRV**: `192.168.20.11`
   - *SSH*: `2020` (Key-based) | *RPC*: `135` | *SMB*: `445` | *LDAP*: `389`
-- **AD_WRK (Management)**: `192.168.20.21`
-
+- **AD-WRK-01**: `192.168.20.25`
+  - *Admin computer for management*
 ### DMZ Services
-- **IIS_SRV**: `192.168.50.11`
+- **IIS-SRV**: `192.168.50.11`
   - *SSH*: `2220` (Key-based) | *FTP*: `21` | *HTTP/S*: `80/443` (`banking.rudrait.arc`)
 - **VLPE (Labs)**: `192.168.50.101`
   - *SSH*: `2121` (Key-based)
   - *Vulnerable Apps*: DVWA (`1335`), Mutillidae (`1336`), WebGoat (`1337`), bWAPP (`8080`), Juice-Shop (`3000`), Ninjas AppSec (`8899`), Wordpress (`8800`)
 
 ### SOC & IR
-- **SOC-IR-SRV**: `192.168.130.11`
-  - *SSH*: `2022` (Key-based) | *Wazuh Web Portal*: `8443` | *Shuffle Web Portal*: `3001/3443` | *Wazuh Ports*: `1514/1515, 55000`
-- **SOC-IR-Hive**: `192.168.130.10`
-  - *SSH*: `2021` (Key-based) | *theHive*: `9000`
+- **wazuh-siem**: `192.168.130.11`
+  - *SSH*: `2022` (Key-based) | *Wazuh Web Portal*: `443` | *Wazuh Ports*: `1514/1515/1517`
+
+### Network Layout
+![Layout](Labs_layout.svg)
+
