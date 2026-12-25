@@ -42,7 +42,7 @@ network:
           - 192.168.130.1
 ```
 
-> [Screenshot: Netplan](Images\Wazuh-SIEM\Screenshot-1.png)
+> [Screenshot: Netplan](Images/Wazuh-SIEM/Screenshot-1.png)
 
 Apply the changes with `sudo netplan apply` (or test first with `sudo netplan try`).
 
