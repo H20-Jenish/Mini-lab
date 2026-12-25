@@ -30,5 +30,5 @@
 
 **Rules for SOC_ZONE Interface**
 
-![alt text](image-8.png)
+![alt text](image-6.png)
 
