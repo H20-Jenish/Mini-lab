@@ -2,7 +2,7 @@
 
 ## What's in This Folder
 
-This folder documents the **pfSense firewall setup** used to segment and secure the Mini-Detection Lab. All screenshots below are captured directly from the pfSense web GUI and show the actual rules, aliases, and port configurations in place.
+**pfSense firewall setup** used to segment and secureing devices. All screenshots below are captured directly from the pfSense web GUI and show the actual rules, aliases, and port configurations in place.
 
 ---
 
@@ -16,13 +16,13 @@ This screenshot shows how IP aliases are configured in pfSense. Aliases map frie
 
 ### Host Open Ports
 ![Host Open Ports](Images/image-2.png)
-Port scan results displayed in pfSense. Each row lists a target host and the ports detected as open. This helps verify which services are reachable from different network segments.
+Port scan results displayed in pfSense. Each row lists a target host and the ports are allowed/opened. This helps verify which services are reachable from different network segments.
 
 ----
 
 ### Detail SSH Ports Configuration
 ![Detail SSH Ports Configuration](Images/image-7.png)
-pfSense port forwarding rules for SSH. Each rule maps a unique external port on the firewall to the internal SSH port of a specific host, enabling secure remote access without exposing standard port 22.
+Bulk SSH ports alias configuration. Each entry added for each devices which can be managed from `AD-WRK-01' Only.
 
 ----
 
